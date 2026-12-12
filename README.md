@@ -1,8 +1,8 @@
 # NextEra Development
 
-Welcome to **NextEra Development**, a forward-thinking tech startup founded by Prarambha Bashyal. We specialize in creating innovative and cutting-edge solutions to drive the future of technology.
+This repository is the **NextEra Development** company site, served by GitHub Pages at the repository homepage: [https://nextera-development.github.io/WebPage/](https://nextera-development.github.io/WebPage/)
 
-Visit our website: [nexteradevelopment.tech](https://nexteradevelopment.tech)
+Welcome to **NextEra Development**, a forward-thinking tech startup founded by Prarambha Bashyal. We specialize in creating innovative and cutting-edge solutions to drive the future of technology.
 
 ![NextEra Development](assets/svgs/logo.svg)
 
@@ -31,10 +31,10 @@ We offer a wide range of services to meet the diverse needs of our clients:
 To explore our services and join the NextEra community, follow these steps:
 
 1. **Visit Our Website**:
-   Navigate to [nexteradevelopment.tech](https://nexteradevelopment.tech) to learn more about our services.
+   Navigate to [https://nextera-development.github.io/WebPage/](https://nextera-development.github.io/WebPage/) to learn more about our services.
 
 2. **Contact Us**:
-   Reach out to us through our website's contact form or via email at [contact@nexteradevelopment.tech](mailto:contact@nexteradevelopment.tech) to discuss your project's requirements.
+   Reach out to us through the channels listed in the [Contact](#contact) section to discuss your project's requirements.
 
 ## Technology Stack
 At NextEra, we leverage the latest technologies to deliver top-notch solutions:
@@ -56,11 +56,10 @@ We are always looking to collaborate with talented individuals. If you are passi
 5. **Open a Pull Request**: Submit a pull request to merge your changes.
 
 ## License
-This project is licensed under the MIT License - see the [LICENSE.md](LICENSE.md) file for details.
+This project is licensed under the MIT License.
 
 ## Contact
 For any inquiries or further information, please contact us at:
-- **Email**: [contact@nexteradevelopment.tech](mailto:contact@nexteradevelopment.tech)
 - **Twitter**: [@NexteraTech](https://twitter.com/NexteraDev)
 - **LinkedIn**: [NextEra Development](https://linkedin.com/company/nexteradevelopment)
 
