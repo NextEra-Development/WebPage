@@ -37,14 +37,12 @@ To explore our services and join the NextEra community, follow these steps:
    Reach out to us through the channels listed in the [Contact](#contact) section to discuss your project's requirements.
 
 ## Technology Stack
-At NextEra, we leverage the latest technologies to deliver top-notch solutions:
+This site is static, with no build step or backend:
 
-- **Frontend**: React, Angular, Vue.js
-- **Backend**: Node.js, Django, Ruby on Rails
-- **Mobile**: React Native, Flutter
-- **Database**: MongoDB, PostgreSQL, MySQL
-- **Cloud**: AWS, Azure, Google Cloud
-- **AI/ML**: TensorFlow, PyTorch, scikit-learn
+- **Markup & Styling**: HTML5, CSS3, Tailwind CSS (via CDN)
+- **Interactivity**: Vanilla JavaScript (`script.js`)
+- **Assets**: SVG and PNG artwork in `assets/`, Font Awesome and Google Fonts via CDN
+- **Hosting**: GitHub Pages (`.github/workflows/static.yml`)
 
 ## Contribution
 We are always looking to collaborate with talented individuals. If you are passionate about technology and innovation, consider contributing to our projects:
@@ -60,7 +58,7 @@ This project is licensed under the MIT License.
 
 ## Contact
 For any inquiries or further information, please contact us at:
-- **Twitter**: [@NexteraTech](https://twitter.com/NexteraDev)
+- **Twitter**: [@NexteraDev](https://twitter.com/NexteraDev)
 - **LinkedIn**: [NextEra Development](https://linkedin.com/company/nexteradevelopment)
 
 Thank you for your interest in **NextEra Development**!
