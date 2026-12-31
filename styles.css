@@ -912,6 +912,7 @@ html[data-theme="dark"] .mistertube {
     --ground: #3A4147;
     --surface: rgba(255, 255, 255, 0.07);
     --border: #8C949B;
+    --link: #D3CBFF;
 }
 
 .mistertube-head {
