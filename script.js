@@ -190,6 +190,8 @@
     var stage = document.getElementById('home');
     var sticky = stage ? stage.querySelector('.stage-sticky') : null;
     var logo = stage ? stage.querySelector('.motion-logo') : null;
+    var pieceGroup = logo ? logo.querySelector('.logo-pieces') : null;
+    var solid = logo ? logo.querySelector('.logo-solid') : null;
     var copy = stage ? stage.querySelector('.landing-copy') : null;
     var inner = stage ? stage.querySelector('.landing-inner') : null;
     var cue = stage ? stage.querySelector('.scroll-cue') : null;
@@ -206,14 +208,21 @@
         [129, 272]
     ];
     var MIN_RADIUS = 88;
-    var GAP = 14;
-    var TURN = 5;
+    var GAP = 64;
+    var TURN = -16;
+    var SPREAD_SCALE = 1.22;
+    var LOCK_START = 0.5;
+    var LOCK_STAGGER = 0.02;
+    var LOCK_DURATION = 0.2;
+    var COPY_START = 0.8;
+    var COPY_DURATION = 0.14;
+    var LANDED_AT = 0.84;
     var pieces = [];
     var dirs = [];
     var maxScale = 12;
 
-    if (logo) {
-        pieces = Array.prototype.slice.call(logo.querySelectorAll('polygon'));
+    if (pieceGroup) {
+        pieces = Array.prototype.slice.call(pieceGroup.querySelectorAll('polygon'));
         dirs = pieces.map(function (piece, i) {
             var a = VERTICES[i];
             var b = VERTICES[(i + 1) % VERTICES.length];
@@ -273,49 +282,52 @@
         return clamp(-stage.getBoundingClientRect().top / range, 0, 1);
     }
 
+    function placePiece(piece, i, scale, gap, turn) {
+        var radians = (turn * Math.PI) / 180;
+        var cos = Math.cos(radians);
+        var sin = Math.sin(radians);
+        var a = scale * cos;
+        var b = scale * sin;
+        var c = -scale * sin;
+        var d = scale * cos;
+        var dx = dirs[i][0] * cos - dirs[i][1] * sin;
+        var dy = dirs[i][0] * sin + dirs[i][1] * cos;
+        var tx = dx * gap;
+        var ty = dy * gap;
+        var e = CENTER[0] + tx - (a * CENTER[0] + c * CENTER[1]);
+        var f = CENTER[1] + ty - (b * CENTER[0] + d * CENTER[1]);
+        piece.style.transform = 'matrix(' + a.toFixed(4) + ',' + b.toFixed(4) + ',' + c.toFixed(4) + ',' + d.toFixed(4) + ',' + e.toFixed(2) + ',' + f.toFixed(2) + ')';
+    }
+
     function applyMotion(p) {
-        if (!logo || !copy || !inner || !cue) {
+        if (!logo || !pieceGroup || !solid || !copy || !inner || !cue) {
             return;
         }
-        var s;
-        var gap;
-        var turn;
-        if (p <= 0.5) {
-            var t = p / 0.5;
-            var e = easeOutCubic(t);
-            s = maxScale + (1.24 - maxScale) * e;
-            gap = GAP * e;
-            turn = TURN * e;
+        if (p <= LOCK_START) {
+            var e = easeOutCubic(p / LOCK_START);
+            var scale = maxScale + (SPREAD_SCALE - maxScale) * e;
+            var gap = GAP * e;
+            var turn = TURN * e;
+            pieces.forEach(function (piece, i) {
+                placePiece(piece, i, scale, gap, turn);
+            });
         } else {
-            var t2 = clamp((p - 0.5) / 0.32, 0, 1);
-            var e2 = smoothStep(t2);
-            s = 1.24 + (1 - 1.24) * e2;
-            gap = GAP * (1 - e2);
-            turn = TURN * (1 - e2);
+            pieces.forEach(function (piece, i) {
+                var t = clamp((p - (LOCK_START + i * LOCK_STAGGER)) / LOCK_DURATION, 0, 1);
+                var e2 = smoothStep(t);
+                var scale = SPREAD_SCALE + (1 - SPREAD_SCALE) * e2;
+                var gap = GAP * (1 - e2);
+                var turn = TURN * (1 - e2);
+                placePiece(piece, i, scale, gap, turn);
+            });
         }
 
-        pieces.forEach(function (piece, i) {
-            var rad = (turn * Math.PI) / 180 * (i % 2 ? 1 : -1);
-            var cos = Math.cos(rad);
-            var sin = Math.sin(rad);
-            var a = s * cos;
-            var b = s * sin;
-            var c = -s * sin;
-            var d = s * cos;
-            var tx = dirs[i][0] * gap;
-            var ty = dirs[i][1] * gap;
-            var e = CENTER[0] + tx - (a * CENTER[0] + c * CENTER[1]);
-            var f = CENTER[1] + ty - (b * CENTER[0] + d * CENTER[1]);
-            piece.style.transform = 'matrix(' + a.toFixed(4) + ',' + b.toFixed(4) + ',' + c.toFixed(4) + ',' + d.toFixed(4) + ',' + e.toFixed(2) + ',' + f.toFixed(2) + ')';
-        });
-
-        var t3 = clamp((p - 0.72) / 0.21, 0, 1);
-        var e3 = smoothStep(t3);
+        var e3 = smoothStep(clamp((p - COPY_START) / COPY_DURATION, 0, 1));
         copy.style.opacity = e3.toFixed(3);
         inner.style.transform = 'translateY(' + (18 * (1 - e3)).toFixed(2) + 'px)';
         copy.style.pointerEvents = e3 > 0.05 ? 'auto' : 'none';
         cue.style.opacity = (1 - clamp(p / 0.16, 0, 1)).toFixed(3);
-        stage.classList.toggle('landed', p >= 0.84);
+        stage.classList.toggle('landed', p >= LANDED_AT);
     }
 
     function updateMotion() {
@@ -350,53 +362,6 @@
     } else {
         root.classList.remove('pre');
     }
-
-    /* Restore scroll position after reload/back when the opening is skipped */
-    var restore = Number(root.dataset.restore || 0);
-    if (restore > 0) {
-        delete root.dataset.restore;
-        var restoreTarget = restore;
-        try {
-            var anchor = JSON.parse(sessionStorage.getItem('nexteraAnchor') || 'null');
-            if (anchor && anchor.id === 'home') {
-                restoreTarget = 0;
-            } else if (anchor && anchor.id) {
-                var anchorEl = document.getElementById(anchor.id);
-                if (anchorEl) {
-                    restoreTarget = Math.max(0, anchorEl.getBoundingClientRect().top + window.scrollY - anchor.off);
-                }
-            }
-        } catch (error) {
-            restoreTarget = restore;
-        }
-        window.scrollTo(0, restoreTarget);
-        window.addEventListener('load', function () {
-            window.scrollTo(0, restoreTarget);
-        });
-    }
-
-    function saveScroll() {
-        var anchor = { id: '', off: 0 };
-        var active = null;
-        sections.forEach(function (section) {
-            if (section.getBoundingClientRect().top <= 120) {
-                active = section;
-            }
-        });
-        if (active) {
-            anchor.id = active.id;
-            anchor.off = Math.round(active.getBoundingClientRect().top);
-        }
-        try {
-            sessionStorage.setItem('nexteraScroll', String(Math.round(window.scrollY)));
-            sessionStorage.setItem('nexteraAnchor', JSON.stringify(anchor));
-        } catch (error) {
-            /* Storage may be unavailable. */
-        }
-    }
-
-    window.addEventListener('pagehide', saveScroll);
-    window.addEventListener('beforeunload', saveScroll);
 
     /* Footer tiles respond to tap as well as hover and keyboard focus */
     Array.prototype.forEach.call(document.querySelectorAll('.social-tile'), function (tile) {

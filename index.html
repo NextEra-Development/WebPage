@@ -36,30 +36,8 @@
             var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             var hash = location.hash;
             var skip = reduce || Boolean(hash && hash !== '#home');
-            var saved = 0;
-            var navType = 'navigate';
-            try {
-                saved = Number(sessionStorage.getItem('nexteraScroll') || 0);
-            } catch (error) {
-                saved = 0;
-            }
-            try {
-                var entries = performance.getEntriesByType && performance.getEntriesByType('navigation');
-                if (entries && entries.length) {
-                    navType = entries[0].type;
-                }
-            } catch (error) {
-                navType = 'navigate';
-            }
-            if ((navType === 'reload' || navType === 'back_forward') && saved > 8) {
-                skip = true;
-            }
-            root.dataset.restore = skip && saved > 8 && !hash ? String(Math.round(saved)) : '';
             if (!skip) {
                 root.classList.add('motion', 'pre');
-            }
-            if ('scrollRestoration' in history) {
-                history.scrollRestoration = 'manual';
             }
         }());
     </script>
@@ -104,13 +82,16 @@
         <section id="home" class="stage" aria-labelledby="hero-title">
             <div class="stage-sticky">
                 <svg class="motion-logo" viewBox="0 0 663 682" aria-hidden="true" focusable="false">
-                    <polygon points="300,330 309,179 496,215"></polygon>
-                    <polygon points="300,330 496,215 539,361"></polygon>
-                    <polygon points="300,330 539,361 372,403"></polygon>
-                    <polygon points="300,330 372,403 372,580"></polygon>
-                    <polygon points="300,330 372,580 152,447"></polygon>
-                    <polygon points="300,330 152,447 129,272"></polygon>
-                    <polygon points="300,330 129,272 309,179"></polygon>
+                    <g class="logo-pieces">
+                        <polygon points="300,330 309,179 496,215"></polygon>
+                        <polygon points="300,330 496,215 539,361"></polygon>
+                        <polygon points="300,330 539,361 372,403"></polygon>
+                        <polygon points="300,330 372,403 372,580"></polygon>
+                        <polygon points="300,330 372,580 152,447"></polygon>
+                        <polygon points="300,330 152,447 129,272"></polygon>
+                        <polygon points="300,330 129,272 309,179"></polygon>
+                    </g>
+                    <polygon class="logo-solid" points="309,179 496,215 539,361 372,403 372,580 152,447 129,272"></polygon>
                 </svg>
 
                 <div class="landing-copy">
