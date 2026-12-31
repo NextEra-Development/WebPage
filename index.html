@@ -4,117 +4,145 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NextEra Development</title>
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-    <link rel="stylesheet" type="text/css" href="styles.css">
+    <meta name="description" content="NextEra Development builds EditTube, MisterTube and Tiger Bot, and takes on custom software work.">
+    <link rel="canonical" href="https://nextera-development.github.io/WebPage/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NextEra Development">
+    <meta property="og:title" content="NextEra Development">
+    <meta property="og:description" content="NextEra Development builds EditTube, MisterTube and Tiger Bot, and takes on custom software work.">
+    <meta property="og:url" content="https://nextera-development.github.io/WebPage/">
+    <meta property="og:image" content="https://nextera-development.github.io/WebPage/assets/images/logo.png">
+    <meta property="og:image:alt" content="NextEra Development logo">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="NextEra Development">
+    <meta name="twitter:description" content="NextEra Development builds EditTube, MisterTube and Tiger Bot, and takes on custom software work.">
+    <meta name="twitter:image" content="https://nextera-development.github.io/WebPage/assets/images/logo.png">
+    <meta name="color-scheme" content="light dark">
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
+    <script>
+        (function () {
+            var theme;
+            try {
+                theme = localStorage.getItem('theme');
+            } catch (error) {
+                theme = null;
+            }
+            if (theme !== 'dark' && theme !== 'light') {
+                theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.dataset.theme = theme;
+        }());
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="overflow-x-hidden">
-    <div id="home" class="navbar navbar-custom flex justify-between items-center shadow-md relative z-50">
-        <div class="company-name">
-            <img id="companyNameImg" src="assets/svgs/nexteranametop.svg" alt="NextEra Development" class="w-40 h-auto">
-        </div>
-        <div class="flex items-center">
-            <div class="hamburger cursor-pointer z-50" id="hamburger">
-                <img src="assets/svgs/hamburger.svg" alt="Hamburger Icon" class="w-8 h-8">
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#home">
+                <img src="assets/svgs/whitenexteranametop.svg" alt="NextEra Development" width="227" height="80">
+            </a>
+
+            <nav id="primary-nav" class="primary-nav" aria-label="Main">
+                <ul>
+                    <li><a href="#work">Work</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#support">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+                    <svg class="icon-moon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"></path>
+                    </svg>
+                    <svg class="icon-sun" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+                    </svg>
+                </button>
+
+                <button type="button" class="icon-button menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu">
+                    <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                        <path d="M4 7h16M4 12h16M4 17h16"></path>
+                    </svg>
+                    <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+                        <path d="M6 6l12 12M18 6L6 18"></path>
+                    </svg>
+                </button>
             </div>
-            <div id="modeToggleSidebar" class="mode-toggle ml-4" onclick="toggleMode()">
-                <img id="modeIconSidebar" src="assets/svgs/darkmode.svg" alt="Toggle Mode" class="w-8 h-8" data-text="Night">
-            </div>
         </div>
-    </div>
+    </header>
 
-    <img id="logo" src="assets/svgs/logo.svg" alt="Logo" class="logo">
-
-    <div class="sidebar" id="sidebar">
-        <ul class="pt-16">
-            <li class="p-4"><a href="#home" data-text="Home">Home</a></li>
-            <li class="p-4"><a href="https://github.com/NextEra-Development/WebPage#about-us" target="_blank" rel="noopener noreferrer" data-text="About">About</a></li>
-            <li class="p-8"><a href="#support" data-text="Support">Support</a></li>
-        </ul>
-    </div>
-
-    <div id="tooltip" class="tooltip"></div>
-
-    <div class="main-content">
-        <!-- Your main content goes here -->
-    </div>
-
-    <footer id="support" class="footer">
-        <div class="container mx-auto py-4 px-5 flex flex-wrap flex-col sm:flex-row">
-            <p class="text-sm text-gray-500 sm:py-2 sm:mt-0 mt-4">© 2023 NextEra Development —
-                <a href="https://github.com/NextEra-Development" class="text-gray-600 ml-1" target="_blank" rel="noopener noreferrer">@NextEra-Development</a>
-            </p>
-            <span class="inline-flex sm:ml-auto sm:mt-0 mt-4 justify-center sm:justify-start">
-                <div class="tooltip-container ml-3">
-                    <a class="icon" href="https://facebook.com/nexteradevelopment" target="_blank" rel="noopener noreferrer">
-                        <div class="layer">
-                            <span class="fab fa-facebook-f"></span>
-                        </div>
-                        <div class="text">Facebook</div>
-                    </a>
-                    <div class="tooltip profile">
-                        <div class="user">
-                            <div class="img">F</div>
-                            <div class="details">
-                                <div class="name">NextEra Dev</div>
-                                <div class="about">Follow us on Facebook</div>
-                            </div>
-                        </div>
-                    </div>
+    <main id="main">
+        <section id="home" class="hero" aria-labelledby="hero-title">
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <h1 id="hero-title">We build web apps, browser tools and Discord bots.</h1>
+                    <p class="lead">NextEra Development makes EditTube, MisterTube and Tiger Bot, and takes on custom software work.</p>
+                    <a class="button" href="#work">See our work</a>
                 </div>
-                <div class="tooltip-container ml-3">
-                    <a class="icon" href="https://github.com/NextEra-Development" target="_blank" rel="noopener noreferrer">
-                        <div class="layer">
-                            <span class="fab fa-github"></span>
-                        </div>
-                        <div class="text">GitHub</div>
-                    </a>
-                    <div class="tooltip profile">
-                        <div class="user">
-                            <div class="img">G</div>
-                            <div class="details">
-                                <div class="name">NextEra Dev</div>
-                                <div class="about">Follow us on GitHub</div>
-                            </div>
-                        </div>
-                    </div>
+                <div class="hero-art">
+                    <img class="logo-light" src="assets/svgs/logo.svg" alt="" width="663" height="682">
+                    <img class="logo-dark" src="assets/svgs/logo-white.svg" alt="" width="663" height="682">
                 </div>
-                <div class="tooltip-container ml-3">
-                    <a class="icon" href="https://www.instagram.com/nexteradevelopment/" target="_blank" rel="noopener noreferrer">
-                        <div class="layer">
-                            <span class="fab fa-instagram"></span>
-                        </div>
-                        <div class="text">Instagram</div>
-                    </a>
-                    <div class="tooltip profile">
-                        <div class="user">
-                            <div class="img">I</div>
-                            <div class="details">
-                                <div class="name">NextEra Dev</div>
-                                <div class="about">Follow us on Instagram</div>
-                            </div>
-                        </div>
-                    </div>
+            </div>
+        </section>
+
+        <section id="work" class="section" aria-labelledby="work-title">
+            <div class="container">
+                <h2 id="work-title">Work</h2>
+                <div class="projects">
+                    <article class="project">
+                        <h3>EditTube</h3>
+                        <p>A tool where YouTube creators approve an editor's cut and publish it, now in free pre-release.</p>
+                        <a class="text-link" href="https://edittube.tech" target="_blank" rel="noopener noreferrer">Visit EditTube<span class="visually-hidden"> (opens in a new tab)</span></a>
+                    </article>
+                    <article class="project">
+                        <h3>MisterTube</h3>
+                        <p>A browser extension for a cleaner YouTube.</p>
+                        <a class="text-link" href="https://github.com/NextEra-Development/MisterTube-V3" target="_blank" rel="noopener noreferrer">View MisterTube on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+                    </article>
+                    <article class="project">
+                        <h3>Tiger Bot</h3>
+                        <p>A multipurpose Discord bot.</p>
+                        <a class="text-link" href="https://github.com/NextEra-Development/Tiger-Bot" target="_blank" rel="noopener noreferrer">View Tiger Bot on GitHub<span class="visually-hidden"> (opens in a new tab)</span></a>
+                    </article>
                 </div>
-                <div class="tooltip-container ml-3">
-                    <a class="icon" href="https://www.linkedin.com/company/nexteradevelopment" target="_blank" rel="noopener noreferrer">
-                        <div class="layer">
-                            <span class="fab fa-linkedin-in"></span>
-                        </div>
-                        <div class="text">LinkedIn</div>
-                    </a>
-                    <div class="tooltip profile">
-                        <div class="user">
-                            <div class="img">N</div>
-                            <div class="details">
-                                <div class="name">NextEra Dev</div>
-                                <div class="about">Follow us on LinkedIn</div>
-                            </div>
-                        </div>
-                    </div>
+            </div>
+        </section>
+
+        <section id="about" class="section" aria-labelledby="about-title">
+            <div class="container">
+                <h2 id="about-title">About</h2>
+                <p class="about-text">NextEra Development is a software company founded by Prarambha Bashyal. We build web and mobile apps, Discord bots and browser tools, and we take on custom software work. Our own projects include EditTube, MisterTube and Tiger Bot.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer id="support" class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <h2 class="footer-heading">Contact</h2>
+                    <p class="footer-text">Find NextEra Development on these sites.</p>
                 </div>
-            </span>
+                <nav aria-label="Social links">
+                    <ul class="social-links">
+                        <li><a href="https://facebook.com/nexteradevelopment" target="_blank" rel="noopener noreferrer">Facebook<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://github.com/NextEra-Development" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.instagram.com/nexteradevelopment/" target="_blank" rel="noopener noreferrer">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                        <li><a href="https://www.linkedin.com/company/nexteradevelopment" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+                    </ul>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 NextEra Development — <a href="https://github.com/NextEra-Development" target="_blank" rel="noopener noreferrer">@NextEra-Development<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+            </div>
         </div>
     </footer>
 

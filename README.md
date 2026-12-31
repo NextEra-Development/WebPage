@@ -39,9 +39,9 @@ To explore our services and join the NextEra community, follow these steps:
 ## Technology Stack
 This site is static, with no build step or backend:
 
-- **Markup & Styling**: HTML5, CSS3, Tailwind CSS (via CDN)
+- **Markup & Styling**: HTML5, CSS3
 - **Interactivity**: Vanilla JavaScript (`script.js`)
-- **Assets**: SVG and PNG artwork in `assets/`, Font Awesome and Google Fonts via CDN
+- **Assets**: SVG and PNG artwork in `assets/`, Poppins from Google Fonts
 - **Hosting**: GitHub Pages (`.github/workflows/static.yml`)
 
 ## Contribution
