@@ -386,6 +386,7 @@ html.pre .scroll-cue {
     stroke: currentColor;
     stroke-width: 1.4;
     stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
     transform-origin: 0 0;
     transform-box: view-box;
 }
@@ -496,42 +497,21 @@ html.motion .stage:not(.landed) .motion-logo {
     color: var(--quiet-over);
 }
 
+/* The whole opening is the way down: a click or tap anywhere starts it */
 .scroll-cue {
     display: none;
     position: absolute;
-    right: clamp(20px, 5vw, 80px);
-    bottom: clamp(28px, 7vh, 72px);
+    inset: 0;
     z-index: 3;
-    width: clamp(76px, 9vw, 132px);
 }
 
 html.motion .scroll-cue {
     display: block;
 }
 
-.scroll-cue svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    fill: #FFFFFF;
-    animation: cue-blink 1.3s ease-in-out infinite;
-}
-
 .scroll-cue:focus-visible {
     outline: 3px solid #FFFFFF;
-    outline-offset: 8px;
-}
-
-@keyframes cue-blink {
-    0%,
-    100% {
-        transform: translateY(0);
-        opacity: 1;
-    }
-    50% {
-        transform: translateY(12px);
-        opacity: 0.12;
-    }
+    outline-offset: -12px;
 }
 
 /* Sections */
