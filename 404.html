@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Page not found — NextEra Development</title>
     <meta name="robots" content="noindex">
-    <link rel="icon" href="/WebPage/assets/images/logo.png" type="image/png">
+    <link rel="icon" href="/WebPage/assets/images/favicon.png" type="image/png">
     <script>
         (function () {
             var theme;
@@ -22,24 +22,28 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
     <style>
         :root {
             color-scheme: light;
-            --bg: #BEABE0;
-            --text: #1B1530;
-            --muted: #3D3358;
-            --button-bg: #564CC0;
-            --button-text: #FFFFFF;
+            --bg: #FBFAFD;
+            --text: #17131F;
+            --muted: #4D4760;
+            --accent: #4A3AB8;
+            --accent-hover: #3E2FA8;
+            --accent-contrast: #FFFFFF;
+            --border: #DDD6EC;
         }
 
         html[data-theme="dark"] {
             color-scheme: dark;
-            --bg: #2C3135;
-            --text: #F4F5F7;
-            --muted: #C9D0D6;
-            --button-bg: #C3B5FF;
-            --button-text: #1B1530;
+            --bg: #14161A;
+            --text: #F4F2F8;
+            --muted: #B8B4C4;
+            --accent: #B7A8FF;
+            --accent-hover: #D0C5FF;
+            --accent-contrast: #17131F;
+            --border: #2D313A;
         }
 
         * {
@@ -56,6 +60,8 @@
             background-color: var(--bg);
             color: var(--text);
             font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            line-height: 1.6;
             text-align: center;
         }
 
@@ -65,23 +71,38 @@
         }
 
         .art {
-            width: min(100%, 360px);
+            width: min(100%, 340px);
             margin: 0 auto 24px;
             padding: 20px;
+            border: 1px solid var(--border);
             border-radius: 20px;
             background-color: #F2EFFA;
         }
 
-        img {
+        .art img {
             display: block;
             width: 100%;
             height: auto;
         }
 
         h1 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
             margin: 0 0 8px;
             font-size: clamp(1.75rem, 4vw, 2.25rem);
+            font-weight: 600;
             line-height: 1.2;
+        }
+
+        h1::before {
+            content: '';
+            width: 16px;
+            height: 16px;
+            flex: none;
+            background-color: var(--accent);
+            clip-path: polygon(0 0, 100% 0, 100% 58%, 58% 100%, 0 100%);
         }
 
         p {
@@ -90,13 +111,20 @@
         }
 
         a {
-            display: inline-block;
-            padding: 12px 26px;
-            border-radius: 999px;
-            background-color: var(--button-bg);
-            color: var(--button-text);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            background-color: var(--accent);
+            color: var(--accent-contrast);
             font-weight: 600;
             text-decoration: none;
+        }
+
+        a:hover {
+            background-color: var(--accent-hover);
         }
 
         a:focus-visible {
@@ -118,7 +146,7 @@
 <body>
     <main>
         <div class="art">
-            <img src="/WebPage/assets/svgs/404.svg" alt="">
+            <img src="/WebPage/assets/svgs/404.svg" alt="" width="861" height="572">
         </div>
         <h1>Page not found</h1>
         <p>The page you are looking for does not exist.</p>

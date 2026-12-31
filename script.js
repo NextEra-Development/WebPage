@@ -47,6 +47,18 @@
         }
     });
 
+    function syncHeaderHeight() {
+        if (header) {
+            root.style.setProperty('--header-height', header.offsetHeight + 'px');
+        }
+    }
+
+    syncHeaderHeight();
+    if (header && typeof ResizeObserver === 'function') {
+        new ResizeObserver(syncHeaderHeight).observe(header);
+    }
+    window.addEventListener('resize', syncHeaderHeight);
+
     function setMenu(open) {
         if (!header || !menuButton || !nav) {
             return;
@@ -101,6 +113,7 @@
         });
 
         mobileQuery.addEventListener('change', function () {
+            syncHeaderHeight();
             if (mobileQuery.matches) {
                 setMenu(header.classList.contains('menu-open'));
             } else {
@@ -108,4 +121,45 @@
             }
         });
     }
+
+    var sectionIds = ['home', 'work', 'about', 'support'];
+    var sections = sectionIds.map(function (id) {
+        return document.getElementById(id);
+    }).filter(Boolean);
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.primary-nav a[href^="#"]'));
+
+    function markCurrentSection(id) {
+        navLinks.forEach(function (link) {
+            var match = link.getAttribute('href') === '#' + id;
+            link.classList.toggle('is-current', match);
+            if (match) {
+                link.setAttribute('aria-current', 'location');
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+    }
+
+    function updateCurrentSection() {
+        if (!sections.length) {
+            return;
+        }
+        var headerHeight = header ? header.offsetHeight : 0;
+        var threshold = headerHeight + (window.innerHeight - headerHeight) * 0.62;
+        var current = sections[0].id;
+        sections.forEach(function (section) {
+            if (section.getBoundingClientRect().top <= threshold) {
+                current = section.id;
+            }
+        });
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+            current = 'support';
+        }
+        markCurrentSection(current);
+    }
+
+    updateCurrentSection();
+    window.addEventListener('scroll', updateCurrentSection, { passive: true });
+    window.addEventListener('resize', updateCurrentSection);
+    window.addEventListener('load', updateCurrentSection);
 }());
