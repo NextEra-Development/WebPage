@@ -327,6 +327,8 @@
         inner.style.transform = 'translateY(' + (18 * (1 - e3)).toFixed(2) + 'px)';
         copy.style.pointerEvents = e3 > 0.05 ? 'auto' : 'none';
         cue.style.opacity = (1 - clamp(p / 0.16, 0, 1)).toFixed(3);
+        cue.style.visibility = p < 0.16 ? 'visible' : 'hidden';
+        root.classList.toggle('at-top', p < 0.02);
         stage.classList.toggle('landed', p >= LANDED_AT);
     }
 
