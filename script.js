@@ -384,15 +384,6 @@
         });
     }
 
-    /* MisterTube demo: CSS does the switching, this only says it aloud */
-    var tube = document.getElementById('tube-demo');
-    if (tube) {
-        tube.addEventListener('change', function (event) {
-            var input = event.target;
-            tube.querySelector('[role="status"]').textContent = input.checked ? input.dataset.on : input.dataset.off;
-        });
-    }
-
     /* Tiger Bot demo: wording and rules follow the bot's own code (commands/ and discord-fight-game 1.0.3) */
     var chat = document.getElementById('tiger-demo');
     if (chat) {
