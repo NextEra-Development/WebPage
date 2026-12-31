@@ -299,15 +299,53 @@
         piece.style.transform = 'matrix(' + a.toFixed(4) + ',' + b.toFixed(4) + ',' + c.toFixed(4) + ',' + d.toFixed(4) + ',' + e.toFixed(2) + ',' + f.toFixed(2) + ')';
     }
 
-    function applyMotion(p) {
+    /* At rest the screen is the logo seen from inside: seven facets catch a slow light
+       that leans to the pointer, and the seams between them open and close like a breath. */
+    var BASE = [93, 23, 235];
+    var LIT = [150, 104, 255];
+    var SHADE = [58, 10, 168];
+    var IDLE_END = 0.3;
+    var BREATH = 6;
+    var BREATH_GAP = 26;
+    var idleStart = 0;
+    var light = 0;
+    var pull = [0, 0];
+    var pointer = [0, 0];
+
+    function paintFacets(strength) {
+        pieces.forEach(function (piece, i) {
+            if (strength <= 0) {
+                piece.style.color = '';
+                return;
+            }
+            var x = Math.cos(light) * 0.7 + pull[0];
+            var y = Math.sin(light) * 0.7 + pull[1];
+            var d = clamp(dirs[i][0] * x + dirs[i][1] * y, -1, 1) * strength;
+            var to = d > 0 ? LIT : SHADE;
+            piece.style.color = 'rgb(' + BASE.map(function (v, n) {
+                return Math.round(v + (to[n] - v) * Math.abs(d));
+            }).join(',') + ')';
+        });
+    }
+
+    function idlePose(now, p) {
+        var t = (now - idleStart) / 1000;
+        var rest = 1 - clamp(p / 0.2, 0, 1);
+        var u = t < 0.8 ? 0 : ((t - 0.8) % BREATH) / BREATH;
+        var open = u < 0.6 ? Math.pow(Math.sin((u / 0.6) * Math.PI), 2) : 0;
+        return { gap: BREATH_GAP * open * rest, turn: 5 * Math.sin(t * 0.35) * rest };
+    }
+
+    function applyMotion(p, now) {
         if (!logo || !pieceGroup || !solid || !copy || !inner || !cue) {
             return;
         }
         if (p <= LOCK_START) {
             var e = easeOutCubic(p / LOCK_START);
             var scale = maxScale + (SPREAD_SCALE - maxScale) * e;
-            var gap = GAP * e;
-            var turn = TURN * e;
+            var pose = idlePose(now || idleStart, p);
+            var gap = GAP * e + pose.gap;
+            var turn = TURN * e + pose.turn;
             pieces.forEach(function (piece, i) {
                 placePiece(piece, i, scale, gap, turn);
             });
@@ -326,7 +364,7 @@
         copy.style.opacity = e3.toFixed(3);
         inner.style.transform = 'translateY(' + (18 * (1 - e3)).toFixed(2) + 'px)';
         copy.style.pointerEvents = e3 > 0.05 ? 'auto' : 'none';
-        cue.style.opacity = (1 - clamp(p / 0.16, 0, 1)).toFixed(3);
+        paintFacets(1 - clamp(p / IDLE_END, 0, 1));
         cue.style.visibility = p < 0.16 ? 'visible' : 'hidden';
         root.classList.toggle('at-top', p < 0.02);
         stage.classList.toggle('landed', p >= LANDED_AT);
@@ -334,14 +372,50 @@
 
     function updateMotion() {
         if (motion) {
-            applyMotion(progressValue());
+            applyMotion(progressValue(), performance.now());
         }
     }
 
     if (motion && stage && sticky && logo) {
+        idleStart = performance.now();
         maxScale = measureMaxScale();
-        applyMotion(progressValue());
+        updateMotion();
         root.classList.remove('pre');
+
+        /* Runs only while the opening is on screen, at about 30 frames a second */
+        var idling = false;
+        var lastFrame = 0;
+        var idle = function (now) {
+            var p = progressValue();
+            if (p >= IDLE_END) {
+                idling = false;
+                updateMotion();
+                return;
+            }
+            if (now - lastFrame > 30) {
+                light += Math.min(now - lastFrame, 100) * 0.00035;
+                lastFrame = now;
+                pull[0] += (pointer[0] - pull[0]) * 0.08;
+                pull[1] += (pointer[1] - pull[1]) * 0.08;
+                applyMotion(p, now);
+            }
+            window.requestAnimationFrame(idle);
+        };
+        var wake = function () {
+            if (!idling && progressValue() < IDLE_END) {
+                idling = true;
+                window.requestAnimationFrame(idle);
+            }
+        };
+        wake();
+        window.addEventListener('scroll', wake, { passive: true });
+        stage.addEventListener('pointermove', function (event) {
+            pointer = [event.clientX / window.innerWidth * 1.6 - 0.8, event.clientY / window.innerHeight * 1.6 - 0.8];
+        });
+        cue.addEventListener('click', function (event) {
+            event.preventDefault();
+            window.scrollTo({ top: stage.offsetTop + stage.offsetHeight - sticky.offsetHeight, behavior: 'smooth' });
+        });
 
         var ticking = false;
         window.addEventListener('scroll', function () {
