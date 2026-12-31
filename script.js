@@ -363,6 +363,24 @@
         root.classList.remove('pre');
     }
 
+    /* Product pictures below the first view wait in the logo's shape, then open once */
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && typeof IntersectionObserver === 'function') {
+        var revealer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.remove('is-waiting');
+                    revealer.unobserve(entry.target);
+                }
+            });
+        }, { rootMargin: '0px 0px -20% 0px' });
+        Array.prototype.forEach.call(document.querySelectorAll('[data-reveal]'), function (picture) {
+            if (picture.getBoundingClientRect().top > window.innerHeight) {
+                picture.classList.add('is-waiting');
+                revealer.observe(picture);
+            }
+        });
+    }
+
     /* Footer tiles respond to tap as well as hover and keyboard focus */
     Array.prototype.forEach.call(document.querySelectorAll('.social-tile'), function (tile) {
         var timer = null;
