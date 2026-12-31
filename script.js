@@ -144,6 +144,10 @@
         if (!sections.length) {
             return;
         }
+        if (window.scrollY < 8 && !location.hash) {
+            markCurrentSection('');
+            return;
+        }
         var headerHeight = header ? header.offsetHeight : 0;
         var threshold = headerHeight + (window.innerHeight - headerHeight) * 0.62;
         var current = sections[0].id;
