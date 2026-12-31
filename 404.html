@@ -26,24 +26,30 @@
     <style>
         :root {
             color-scheme: light;
-            --bg: #FBFAFD;
-            --text: #17131F;
-            --muted: #4D4760;
-            --accent: #4A3AB8;
-            --accent-hover: #3E2FA8;
-            --accent-contrast: #FFFFFF;
-            --border: #DDD6EC;
+            --bg: #BEABE0;
+            --text: #1F1F1F;
+            --muted: #38295A;
+            --bar: #564CC0;
+            --bar-hover: #463BAE;
+            --bar-border: #4B4B4B;
+            --bar-fg: #FFFFFF;
+            --card: #F2EFFA;
+            --border: #564CC0;
+            --logo: #5D17EB;
         }
 
         html[data-theme="dark"] {
             color-scheme: dark;
-            --bg: #14161A;
-            --text: #F4F2F8;
-            --muted: #B8B4C4;
-            --accent: #B7A8FF;
-            --accent-hover: #D0C5FF;
-            --accent-contrast: #17131F;
-            --border: #2D313A;
+            --bg: #2C3135;
+            --text: #F2F2F4;
+            --muted: #C9CFD8;
+            --bar: #E5EAFF;
+            --bar-hover: #FFFFFF;
+            --bar-border: #9D9D9D;
+            --bar-fg: #1F1F1F;
+            --card: #F2EFFA;
+            --border: #9D9D9D;
+            --logo: #E5EAFF;
         }
 
         * {
@@ -63,6 +69,7 @@
             font-size: 1rem;
             line-height: 1.6;
             text-align: center;
+            transition: background-color 0.4s ease, color 0.4s ease;
         }
 
         main {
@@ -72,17 +79,27 @@
 
         .art {
             width: min(100%, 340px);
-            margin: 0 auto 24px;
-            padding: 20px;
+            margin: 0 auto 26px;
+            padding: 18px;
             border: 1px solid var(--border);
-            border-radius: 20px;
-            background-color: #F2EFFA;
+            background-color: var(--card);
+            clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%);
+            transition: border-color 0.4s ease;
         }
 
         .art img {
             display: block;
             width: 100%;
             height: auto;
+        }
+
+        .mark {
+            display: block;
+            width: 34px;
+            height: 33px;
+            margin: 0 auto 12px;
+            fill: var(--logo);
+            transition: fill 0.4s ease;
         }
 
         h1 {
@@ -102,16 +119,18 @@
             align-items: center;
             justify-content: center;
             min-height: 48px;
-            padding: 12px 24px;
-            border-radius: 10px;
-            background-color: var(--accent);
-            color: var(--accent-contrast);
+            padding: 12px 28px;
+            border: 1px solid var(--bar-border);
+            border-radius: 999px;
+            background-color: var(--bar);
+            color: var(--bar-fg);
             font-weight: 600;
             text-decoration: none;
+            transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
         }
 
         a:hover {
-            background-color: var(--accent-hover);
+            background-color: var(--bar-hover);
         }
 
         a:focus-visible {
@@ -132,6 +151,7 @@
 </head>
 <body>
     <main>
+        <svg class="mark" viewBox="0 0 410 401" aria-hidden="true" focusable="false"><polygon points="180,0 367,36 410,182 243,224 243,401 23,268 0,93"></polygon></svg>
         <div class="art">
             <img src="/WebPage/assets/svgs/404.svg" alt="" width="861" height="572">
         </div>
