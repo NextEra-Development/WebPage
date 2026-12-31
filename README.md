@@ -1,6 +1,6 @@
 # NextEra Development
 
-This repository is the **NextEra Development** company site, served by GitHub Pages at the repository homepage: [https://nextera-development.github.io/WebPage/](https://nextera-development.github.io/WebPage/)
+This repository is the **NextEra Development** company site, served by GitHub Pages at [https://nextera.edittube.tech/](https://nextera.edittube.tech/)
 
 Welcome to **NextEra Development**, a forward-thinking tech startup founded by Prarambha Bashyal. We specialize in creating innovative and cutting-edge solutions to drive the future of technology.
 
@@ -31,7 +31,7 @@ We offer a wide range of services to meet the diverse needs of our clients:
 To explore our services and join the NextEra community, follow these steps:
 
 1. **Visit Our Website**:
-   Navigate to [https://nextera-development.github.io/WebPage/](https://nextera-development.github.io/WebPage/) to learn more about our services.
+   Navigate to [https://nextera.edittube.tech/](https://nextera.edittube.tech/) to learn more about our services.
 
 2. **Contact Us**:
    Reach out to us through the channels listed in the [Contact](#contact) section to discuss your project's requirements.
@@ -39,9 +39,9 @@ To explore our services and join the NextEra community, follow these steps:
 ## Technology Stack
 This site is static, with no build step or backend:
 
-- **Markup & Styling**: HTML5, CSS3, Tailwind CSS (via CDN)
+- **Markup & Styling**: HTML5, CSS3
 - **Interactivity**: Vanilla JavaScript (`script.js`)
-- **Assets**: SVG and PNG artwork in `assets/`, Font Awesome and Google Fonts via CDN
+- **Assets**: SVG and PNG artwork in `assets/`, Poppins from Google Fonts
 - **Hosting**: GitHub Pages (`.github/workflows/static.yml`)
 
 ## Contribution
