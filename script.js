@@ -363,7 +363,8 @@
         root.classList.remove('pre');
     }
 
-    /* Product pictures below the first view wait in the logo's shape, then open once */
+    /* Product pictures below the first view wait in the logo's shape, then open once.
+       The logos in the story wait for their newest piece the same way. */
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && typeof IntersectionObserver === 'function') {
         var revealer = new IntersectionObserver(function (entries) {
             entries.forEach(function (entry) {
@@ -373,11 +374,176 @@
                 }
             });
         }, { rootMargin: '0px 0px -20% 0px' });
-        Array.prototype.forEach.call(document.querySelectorAll('[data-reveal]'), function (picture) {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-reveal], .story-logo'), function (picture) {
             if (picture.getBoundingClientRect().top > window.innerHeight) {
                 picture.classList.add('is-waiting');
                 revealer.observe(picture);
             }
+        });
+    }
+
+    /* MisterTube demo: CSS does the switching, this only says it aloud */
+    var tube = document.getElementById('tube-demo');
+    if (tube) {
+        tube.addEventListener('change', function (event) {
+            var input = event.target;
+            tube.querySelector('[role="status"]').textContent = input.checked ? input.dataset.on : input.dataset.off;
+        });
+    }
+
+    /* Tiger Bot demo: wording and rules follow the bot's own code (commands/ and discord-fight-game 1.0.3) */
+    var chat = document.getElementById('tiger-demo');
+    if (chat) {
+        startChat(chat);
+    }
+
+    function startChat(chat) {
+        var log = chat.querySelector('.chat-log');
+        var moves = chat.querySelector('.chat-moves');
+        var commands = Array.prototype.slice.call(chat.querySelectorAll('[data-command]'));
+        var moveButtons = Array.prototype.slice.call(chat.querySelectorAll('[data-move]'));
+        var warnReply = log.innerHTML;
+        var warnings = 1;
+        var you = 'Sample Mod';
+        var bot = 'Tiger Bot';
+        var names = ['', 'Sword', 'Bow', 'Shield'];
+        var fight = null;
+
+        function chance(percent) {
+            return Math.random() * 100 < percent;
+        }
+
+        function points(move) {
+            var most = [0, 23, 18, 15][move];
+            var least = [0, 8, 8, 3][move];
+            return Math.floor(Math.random() * (most - least)) + least;
+        }
+
+        /* One round, as in getResult.js. Returns who succeeded and how many points moved. */
+        function playRound(mine, theirs, health) {
+            var a = { move: mine };
+            var b = { move: theirs };
+            if (mine === 3 && theirs === 3) {
+                [a, b].forEach(function (side, i) {
+                    side.ok = chance(45);
+                    side.points = points(3);
+                    health[i] += side.ok ? side.points : -side.points;
+                });
+            } else if (mine === 3 || theirs === 3) {
+                var guard = mine === 3 ? a : b;
+                var attack = mine === 3 ? b : a;
+                guard.ok = chance(attack.move === 1 ? 40 : 50);
+                attack.ok = !guard.ok;
+                guard.points = attack.points = points(attack.move);
+                health[(guard === a) === guard.ok ? 1 : 0] -= attack.points;
+            } else {
+                [a, b].forEach(function (side, i) {
+                    side.ok = chance(side.move === 1 ? 85 : 70);
+                    side.points = points(side.move);
+                    health[side.ok ? 1 - i : i] -= side.points;
+                });
+            }
+            return [a, b];
+        }
+
+        /* The sentence for one side, as in getContent.js */
+        function sentence(me, other, name, otherName) {
+            var move = names[me.move];
+            var otherMove = names[other.move];
+            if (me.move === 3 && other.move === 3) {
+                return me.ok
+                    ? name + ' used ' + move + ' and healed themself with ' + me.points + ' points, Because ' + otherName + ' was also defending'
+                    : name + ' was using ' + move + ' but ended up loosing ' + me.points + ' health points due to fear';
+            }
+            if (me.move === 3) {
+                return me.ok
+                    ? name + ' used ' + move + ' and protected themself from ' + otherName + "'s " + otherMove + ' attack.'
+                    : name + ' tried to use ' + move + ' but failed in protecting themself from ' + otherName + "'s " + otherMove + ' attack and they lost ' + me.points + ' points';
+            }
+            return me.ok
+                ? name + ' used ' + move + ' and damaged ' + otherName + ' with ' + me.points + ' Points'
+                : name + ' failed in using ' + move + ' on ' + otherName + ', and it backfired hence a total damage of ' + me.points + ' on them';
+        }
+
+        function embed(title, lines) {
+            var box = document.createElement('div');
+            box.className = 'embed';
+            box.style.setProperty('--strip', '#2F3136');
+            [title].concat(lines).forEach(function (text, i) {
+                var line = document.createElement('p');
+                line.className = i ? '' : 'embed-title';
+                line.textContent = text;
+                box.appendChild(line);
+            });
+            return box;
+        }
+
+        function block(move) {
+            moveButtons.forEach(function (button) {
+                button.setAttribute('aria-disabled', String(Number(button.dataset.move) === move));
+            });
+        }
+
+        function endFight(title) {
+            log.querySelector('[data-fight]').parentNode.appendChild(embed(title, []));
+            fight = null;
+            moves.hidden = true;
+            chat.querySelector('[data-command="fight"]').focus({ preventScroll: true });
+        }
+
+        function run(command) {
+            var template = chat.querySelector('template[data-reply="' + command + '"]');
+            if (template) {
+                log.replaceChildren(template.content.cloneNode(true));
+            } else {
+                warnings += 1;
+                log.innerHTML = warnReply;
+                Array.prototype.forEach.call(log.querySelectorAll('[data-warnings]'), function (count) {
+                    count.textContent = warnings;
+                });
+            }
+            log.scrollTop = 0;
+            commands.forEach(function (button) {
+                button.classList.toggle('is-current', button.dataset.command === command);
+            });
+            fight = command === 'fight' ? [69, 69] : null;
+            moves.hidden = !fight;
+            block(0);
+        }
+
+        commands.forEach(function (button) {
+            button.disabled = false;
+            button.addEventListener('click', function () {
+                run(button.dataset.command);
+            });
+        });
+
+        moves.addEventListener('click', function (event) {
+            var button = event.target.closest('[data-move]');
+            if (!button || !fight || button.getAttribute('aria-disabled') === 'true') {
+                return;
+            }
+            var move = Number(button.dataset.move);
+            if (move === 4) {
+                endFight(you + ' was scared so they ended the war');
+                return;
+            }
+            var sides = playRound(move, Math.ceil(Math.random() * 3), fight);
+            var old = log.querySelector('[data-fight]');
+            var next = embed('The fighters chose their move, Current battle condition :', [
+                sentence(sides[0], sides[1], you, bot),
+                sentence(sides[1], sides[0], bot, you),
+                'Now ' + you + "'s health is " + Math.max(0, fight[0]) + ', ' + bot + "'s health is " + Math.max(0, fight[1])
+            ]);
+            next.dataset.fight = '';
+            old.replaceWith(next);
+            block(chance([0, 20, 10, 30][move]) ? move : 0);
+            if (fight[1] < 1) {
+                endFight(you + ' gloriously defeated ' + bot);
+            } else if (fight[0] < 1) {
+                endFight(bot + ' gloriously defeated ' + you);
+            }
+            log.scrollTop = log.scrollHeight;
         });
     }
 
