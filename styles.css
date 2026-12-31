@@ -706,7 +706,7 @@ html[data-theme="dark"] .button.button-outline {
 .path h4 {
     display: flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: 8px;
     margin-top: 14px;
 }
 
@@ -715,17 +715,20 @@ html[data-theme="dark"] .button.button-outline {
     padding-left: 44px;
 }
 
+/* The piece missing from the logo: the triangle 539,361 372,403 372,580 that fills its notch.
+   The negative margins keep the row as tall as its text and put the number on the title's line. */
 .step-mark {
     flex: none;
-    width: 34px;
-    height: 33px;
-    padding: 2px 7px 0 0;
+    width: 36px;
+    height: 47.2px;
+    margin: -6px 0 -8px;
+    padding-right: 14px;
     background-color: var(--logo);
     color: #FFFFFF;
-    clip-path: polygon(43.9% 0, 89.5% 9%, 100% 45.4%, 59.3% 55.9%, 59.3% 100%, 5.6% 66.8%, 0 23.2%);
+    clip-path: polygon(100% 0, 0 19.2%, 0 100%);
     font-size: 0.875rem;
     font-weight: 700;
-    line-height: 1.2;
+    line-height: 38px;
     text-align: center;
 }
 
@@ -761,7 +764,6 @@ html[data-theme="dark"] .step-mark {
 .path-publish .step-mark {
     background-color: #E5EAFF;
     color: #1F1F1F;
-    line-height: 1.2;
 }
 
 .product .path-note {
