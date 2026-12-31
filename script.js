@@ -141,7 +141,7 @@
     }
 
     /* Current section in the menu */
-    var sectionIds = ['home', 'work', 'about', 'support'];
+    var sectionIds = ['home', 'work', 'next', 'clients', 'about', 'support'];
     var sections = sectionIds.map(function (id) {
         return document.getElementById(id);
     }).filter(Boolean);

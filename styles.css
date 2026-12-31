@@ -228,7 +228,7 @@ html[data-theme="dark"] .icon-button:hover {
     inset: 0;
     z-index: 900;
     display: flex;
-    align-items: center;
+    align-items: safe center;
     justify-content: center;
     padding: calc(var(--header-height) + 20px) 20px 32px;
     background-color: var(--menu-bg);
@@ -563,6 +563,12 @@ html.motion .scroll-cue {
     text-underline-offset: 5px;
 }
 
+.index-kind,
+.index-status {
+    display: block;
+    line-height: 1.5;
+}
+
 .index-status {
     color: var(--muted);
 }
@@ -715,12 +721,16 @@ html[data-theme="dark"] .button.button-outline {
     height: 33px;
     padding: 2px 7px 0 0;
     background-color: var(--logo);
-    color: var(--bg);
+    color: #FFFFFF;
     clip-path: polygon(43.9% 0, 89.5% 9%, 100% 45.4%, 59.3% 55.9%, 59.3% 100%, 5.6% 66.8%, 0 23.2%);
     font-size: 0.875rem;
     font-weight: 700;
     line-height: 1.2;
     text-align: center;
+}
+
+html[data-theme="dark"] .step-mark {
+    color: #1F1F1F;
 }
 
 .path-publish {
@@ -846,7 +856,7 @@ html[data-theme="dark"] .button.button-outline {
 
 .clips {
     display: grid;
-    grid-template-columns: 1fr 1.15fr 1.5fr 0.9fr 0.85fr;
+    grid-template-columns: 1.1fr 1.15fr 1.4fr 0.95fr 0.9fr;
     margin: 28px 0 0;
     padding: 0;
     list-style: none;
@@ -1043,12 +1053,150 @@ html[data-theme="dark"] .button.button-outline {
     outline-offset: 3px;
 }
 
+/* What comes next */
+.plan {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 64px;
+}
+
+.plan h3 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.plan .plain-list {
+    margin-top: 16px;
+}
+
+.plan .plain-list li {
+    padding: 12px 0;
+    font-size: 1.125rem;
+}
+
+/* Dashed rules: planned, not built yet */
+.plan-next .plain-list li {
+    border-top-style: dashed;
+    border-top-color: var(--muted);
+}
+
+/* Client services */
+.services {
+    margin: 0 0 24px;
+}
+
+.services div {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 4px 24px;
+    align-items: baseline;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+}
+
+.services dt {
+    font-size: clamp(1.5rem, 3.4vw, 2.25rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+}
+
+.services dd {
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.0625rem;
+}
+
+/* About */
+.about {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 32px 64px;
+}
+
 .about-text {
     margin: 0;
-    max-width: 66ch;
     color: var(--text);
+    font-size: clamp(1.375rem, 2.7vw, 1.875rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+}
+
+.values {
+    display: grid;
+    gap: 18px;
+    margin: 0;
+}
+
+.values dt {
     font-size: 1.125rem;
-    line-height: 1.7;
+    font-weight: 600;
+}
+
+.values dd {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* Closing band: the opening's purple, with the whole logo */
+.band {
+    padding: 72px 0;
+    background-color: #5D17EB;
+    color: #FFFFFF;
+    scroll-margin-top: 84px;
+}
+
+.band .container {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 40px 64px;
+    align-items: center;
+}
+
+.band-logo {
+    display: block;
+    width: 100%;
+    max-width: 380px;
+    height: auto;
+    fill: #E5EAFF;
+}
+
+.band h2 {
+    margin: 0 0 16px;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+}
+
+.band p {
+    margin: 0 0 24px;
+    font-size: 1.125rem;
+}
+
+.band .button,
+html[data-theme="dark"] .band .button {
+    border-color: #E5EAFF;
+    background-color: #E5EAFF;
+    color: #1F1F1F;
+}
+
+.band .button:hover,
+html[data-theme="dark"] .band .button:hover {
+    background-color: #FFFFFF;
+}
+
+.band .button:focus-visible {
+    outline-color: #FFFFFF;
+}
+
+.band .band-address {
+    margin: 14px 0 0;
+    font-weight: 500;
 }
 
 /* Footer */
@@ -1276,6 +1424,15 @@ html[data-theme="dark"] .button.button-outline {
         padding: 40px 28px 36px;
     }
 
+    .path {
+        grid-template-columns: 1fr 1fr 1.2fr;
+        gap: 32px 18px;
+    }
+
+    .path-publish h4 {
+        font-size: 1.25rem;
+    }
+
     .reeleditz {
         padding: 24px 28px 32px;
     }
@@ -1305,11 +1462,20 @@ html[data-theme="dark"] .button.button-outline {
     }
 
     .product-index a {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 12px 0;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        column-gap: 12px;
+        padding: 10px 0;
+    }
+
+    .index-kind {
+        grid-row: 2;
+    }
+
+    .index-status {
+        grid-row: 1 / 3;
+        grid-column: 2;
     }
 
     .product + .product {
@@ -1367,8 +1533,20 @@ html[data-theme="dark"] .button.button-outline {
         margin-left: 0;
     }
 
-    .editions {
+    .editions,
+    .plan,
+    .services div,
+    .about,
+    .band .container {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .band {
+        padding: 48px 0;
+    }
+
+    .band-logo {
+        max-width: 200px;
     }
 
     .editions > div + div {
