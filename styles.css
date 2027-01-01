@@ -22,6 +22,11 @@
     --menu-hover-bg: #1F1F1F;
     --menu-hover-text: #FFFFFF;
     --menu-pill-ring: transparent;
+    --main: #564CC0;
+    --main-text: #FFFFFF;
+    --main-over: #3A3096;
+    --quiet: #564CC0;
+    --quiet-over: #FFFFFF;
 }
 
 html[data-theme="dark"] {
@@ -44,6 +49,17 @@ html[data-theme="dark"] {
     --menu-bg: #2C3135;
     --menu-text: #F2F2F4;
     --menu-pill-ring: #9D9D9D;
+    --quiet: #8C949B;
+    --quiet-over: #1F1F1F;
+}
+
+/* The main button on dark ground */
+html[data-theme="dark"],
+.reeleditz,
+.band {
+    --main: #E5EAFF;
+    --main-text: #1F1F1F;
+    --main-over: #FFFFFF;
 }
 
 *,
@@ -150,6 +166,7 @@ html[data-theme="dark"] .only-dark {
     background-color: var(--bar);
     border: 1px solid var(--bar-border);
     border-radius: 50px;
+    --ring: #FFFFFF;
     color: var(--bar-fg);
     transition: background-color 0.4s ease, border-color 0.4s ease;
 }
@@ -206,21 +223,14 @@ html.motion.at-top .site-header:not(.menu-open):not(:has(:focus-visible)) {
     background-color: transparent;
     color: var(--bar-fg);
     cursor: pointer;
-    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .icon-button:hover {
-    transform: scale(1.07);
-    background-color: rgba(0, 0, 0, 0.14);
+    background-color: rgba(0, 0, 0, 0.22);
 }
 
 html[data-theme="dark"] .icon-button:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-}
-
-.icon-button:focus-visible {
-    outline: 3px solid #FFFFFF;
-    outline-offset: 2px;
+    background-color: rgba(255, 255, 255, 0.16);
 }
 
 .menu-toggle img {
@@ -376,6 +386,7 @@ html.pre .scroll-cue {
     stroke: currentColor;
     stroke-width: 1.4;
     stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
     transform-origin: 0 0;
     transform-box: view-box;
 }
@@ -431,84 +442,76 @@ html.motion .stage:not(.landed) .motion-logo {
     line-height: 1.5;
 }
 
+/* Buttons. One main style for the one thing to do, one quiet style for the rest.
+   Both answer the same way everywhere: the fill changes under the pointer, a press makes
+   the button a little smaller, and the keyboard draws a ring. */
+.button,
+.pills a,
+.chat button,
+.icon-button {
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, scale 0.18s ease;
+}
+
+:is(.button, .pills a, .chat button, .icon-button):active {
+    scale: 0.96;
+}
+
+:is(.button, .pills a, .chat button, .icon-button):focus-visible {
+    outline: 3px solid var(--ring, var(--text));
+    outline-offset: 3px;
+}
+
 .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     min-height: 48px;
-    padding: 12px 28px;
-    border: 1px solid var(--bar-border);
+    padding: 10px 26px;
+    border: 2px solid var(--main);
     border-radius: 999px;
-    background-color: var(--bar);
-    color: #FFFFFF;
+    background-color: var(--main);
+    color: var(--main-text);
     font-size: 1rem;
     font-weight: 600;
     line-height: 1.4;
     text-decoration: none;
-    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.2s ease;
 }
 
 .button:hover {
-    background-color: #463BAE;
-    transform: translateY(-2px);
+    border-color: var(--main-over);
+    background-color: var(--main-over);
 }
 
-html[data-theme="dark"] .button {
-    background-color: #E5EAFF;
-    border-color: #9D9D9D;
-    color: #1F1F1F;
+.button.button-outline,
+.pills a {
+    border: 2px solid var(--quiet);
+    background-color: transparent;
+    color: var(--text);
 }
 
-html[data-theme="dark"] .button:hover {
-    background-color: #FFFFFF;
+.button.button-outline:hover,
+.pills a:hover {
+    border-color: var(--text);
+    background-color: var(--text);
+    color: var(--quiet-over);
 }
 
-.button:focus-visible {
-    outline: 3px solid currentColor;
-    outline-offset: 3px;
-}
-
-html[data-theme="dark"] .button:focus-visible {
-    outline-color: #FFFFFF;
-}
-
+/* The whole opening is the way down: a click or tap anywhere starts it */
 .scroll-cue {
     display: none;
     position: absolute;
-    right: clamp(20px, 5vw, 80px);
-    bottom: clamp(28px, 7vh, 72px);
+    inset: 0;
     z-index: 3;
-    width: clamp(76px, 9vw, 132px);
 }
 
 html.motion .scroll-cue {
     display: block;
 }
 
-.scroll-cue svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    fill: #FFFFFF;
-    animation: cue-blink 1.3s ease-in-out infinite;
-}
-
 .scroll-cue:focus-visible {
     outline: 3px solid #FFFFFF;
-    outline-offset: 8px;
-}
-
-@keyframes cue-blink {
-    0%,
-    100% {
-        transform: translateY(0);
-        opacity: 1;
-    }
-    50% {
-        transform: translateY(12px);
-        opacity: 0.12;
-    }
+    outline-offset: -12px;
 }
 
 /* Sections */
@@ -649,17 +652,6 @@ html.motion .scroll-cue {
     flex-wrap: wrap;
     gap: 12px;
     margin-top: 22px;
-}
-
-.button.button-outline,
-html[data-theme="dark"] .button.button-outline {
-    border-color: currentColor;
-    background-color: transparent;
-    color: var(--text);
-}
-
-.button.button-outline:hover {
-    background-color: var(--surface);
 }
 
 /* A picture arrives as the seven-sided logo and opens to its full frame */
@@ -835,19 +827,11 @@ html[data-theme="dark"] .step-mark {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 8px 18px;
-    border: 1px solid var(--border);
+    padding: 8px 17px;
     border-radius: 999px;
-    color: var(--text);
     font-weight: 500;
     line-height: 1.3;
     text-decoration: none;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.pills a:hover {
-    background-color: var(--menu-hover-bg);
-    color: var(--menu-hover-text);
 }
 
 /* ReelEditz keeps its own dark ground in both modes, so its wordmark sits on the right colour */
@@ -856,6 +840,8 @@ html[data-theme="dark"] .step-mark {
     --muted: #A9AFB8;
     --link: #E9EAEC;
     --border: #6F767C;
+    --quiet: #8C949B;
+    --quiet-over: #1F1F1F;
     margin-top: 72px;
     background:
         linear-gradient(to bottom right, var(--bg) calc(50% - 0.5px), transparent calc(50% + 0.5px)) top left / var(--cut) calc(var(--cut) * 0.517) no-repeat,
@@ -873,10 +859,6 @@ html[data-theme="dark"] .step-mark {
 .reeleditz h3 img {
     width: 100%;
     margin-left: -24px;
-}
-
-.reeleditz .tag {
-    margin-right: 16px;
 }
 
 .reeleditz .product-line {
@@ -983,7 +965,11 @@ html[data-theme="dark"] .mistertube {
 }
 
 .editions > div {
-    padding: 22px 24px 14px;
+    padding: 22px 24px 24px;
+}
+
+.editions .button {
+    margin-top: 14px;
 }
 
 .editions > div:first-child {
@@ -1020,358 +1006,22 @@ html[data-theme="dark"] .mistertube {
     line-height: 1.5;
 }
 
-/* MisterTube demo: two drawn pages, each under the switches that change it */
-.tube {
-    margin-top: 48px;
-}
-
-.mistertube .demo-label {
-    background-color: var(--bar);
-    color: #FFFFFF;
-}
-
-html[data-theme="dark"] .mistertube .demo-label {
-    background-color: #E5EAFF;
-    color: #1F1F1F;
-}
-
-.tube h4 {
+/* MisterTube demo: its own files are in assets/mistertube/ and are shared with mistertube.edittube.tech */
+.mistertube .demo-title {
+    margin: 48px 0 16px;
     font-size: clamp(1.5rem, 2.6vw, 2rem);
     letter-spacing: -0.015em;
 }
 
-.tube-pages {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto auto auto;
-    gap: 0 28px;
-    margin-top: 16px;
+.mt-demo {
+    --mt-stick: calc(var(--header-height) + 12px);
 }
 
-.tube-pages > div {
-    display: grid;
-    grid-row: span 3;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: subgrid;
-}
-
-.switch {
-    position: relative;
-    align-self: start;
-    min-height: 76px;
-    padding: 12px 72px 12px 0;
-    border-top: 1px solid var(--line);
-}
-
-.switch label {
-    font-size: 1.125rem;
-    font-weight: 600;
-    line-height: 1.4;
-    cursor: pointer;
-}
-
-/* The label covers the whole row, so the row is one large target */
-.switch label::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-}
-
-.product .switch p {
-    font-size: 0.9375rem;
-    line-height: 1.5;
-}
-
-.switch input {
-    position: absolute;
-    top: 14px;
-    right: 2px;
-    width: 56px;
-    height: 32px;
-    margin: 0;
-    border: 2px solid var(--text);
-    border-radius: 999px;
-    appearance: none;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.switch input::before {
-    content: '';
-    position: absolute;
-    top: 4px;
-    left: 5px;
-    width: 20px;
-    height: 20px;
-    background-color: var(--text);
-    clip-path: polygon(43.9% 0, 89.5% 9%, 100% 45.4%, 59.3% 55.9%, 59.3% 100%, 5.6% 66.8%, 0 23.2%);
-    transition: transform 0.2s ease;
-}
-
-.switch input:checked {
-    border-color: var(--logo);
-    background-color: var(--logo);
-}
-
-.switch input:checked::before {
-    background-color: #FFFFFF;
-    transform: translateX(22px);
-}
-
-html[data-theme="dark"] .switch input:checked::before {
-    background-color: #1F1F1F;
-}
-
-.switch input:focus-visible {
-    outline: 3px solid var(--text);
-    outline-offset: 3px;
-}
-
-.screen {
-    --bone: #C9CBDD;
-    display: grid;
-    height: 500px;
-    margin-top: 12px;
-    padding: 16px;
-    overflow: hidden;
-    border: 1px solid var(--border);
-    background-color: #FFFFFF;
-    color: #1F1F1F;
-    transition: grid-template-columns 0.45s ease, column-gap 0.45s ease;
-}
-
-html[data-theme="dark"] .screen {
-    --bone: #59616A;
-    background-color: #1F2326;
-    color: #F2F2F4;
-}
-
-.screen i {
-    display: block;
-    height: 8px;
-    margin-top: 7px;
-    border-radius: 4px;
-    background-color: var(--bone);
-}
-
-.screen svg {
-    display: block;
-    width: 100%;
-}
-
-.product .screen-title {
-    padding: 14px 0 6px;
-    color: inherit;
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1.4;
-}
-
-.screen-home {
-    grid-template-columns: 34px minmax(0, 1fr);
-    column-gap: 16px;
-}
-
-.screen-nav,
-.screen-main,
-.rail {
-    min-width: 0;
-    overflow: hidden;
-}
-
-.screen-nav i {
-    width: 26px;
-    height: 26px;
-    margin: 4px 4px 22px;
-    border-radius: 0;
-    clip-path: polygon(43.9% 0, 89.5% 9%, 100% 45.4%, 59.3% 55.9%, 59.3% 100%, 5.6% 66.8%, 0 23.2%);
-}
-
-.videos {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px 14px;
-}
-
-.video i:last-child,
-.comment i:last-child {
-    width: 62%;
-}
-
-.video-thumb {
-    position: relative;
-}
-
-.video-time {
-    position: absolute;
-    right: 5px;
-    bottom: 5px;
-    padding: 0 5px;
-    background-color: #1F1F1F;
-    color: #FFFFFF;
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.5;
-}
-
-.loud,
-.video-time,
-.screen-nav {
-    transition: opacity 0.35s ease;
-}
-
-/* A block that closes to nothing when its switch is on */
-.folds {
-    display: grid;
-    grid-template-rows: 1fr;
-    margin-bottom: 16px;
-    transition: grid-template-rows 0.45s ease;
-}
-
-.folds > div {
-    min-height: 0;
-    overflow: hidden;
-}
-
-.shorts {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-}
-
-.shorts i {
-    height: auto;
-    margin: 0;
-    aspect-ratio: 9 / 14;
-    border-radius: 0;
-    background: linear-gradient(166deg, #5D17EB 45%, #8776B2 45.5%);
-}
-
-.shorts i:nth-child(2) {
-    background: linear-gradient(196.4deg, #F9A825 38%, #564CC0 38.5%);
-}
-
-.shorts i:nth-child(3) {
-    background: linear-gradient(148.8deg, #BEABE0 52%, #2E2279 52.5%);
-}
-
-.shorts i:nth-child(4) {
-    background: linear-gradient(207.3deg, #8776B2 48%, #EF6C00 48.5%);
-}
-
-.screen-watch {
-    grid-template-columns: minmax(0, 1fr) 27%;
-    column-gap: 16px;
-}
-
-.rail .video + .video {
-    margin-top: 14px;
-}
-
-.player {
-    position: relative;
-    overflow: hidden;
-    transition: border-radius 0.45s ease;
-}
-
-.player-play {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 52px;
-    height: 52px;
-    margin: -26px 0 0 -20px;
-    background-color: #1F1F1F;
-    clip-path: polygon(0 0, 88% 50%, 0 100%);
-}
-
-.player-bar {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: 4px;
-    background: linear-gradient(90deg, #5D17EB 38%, #8776B2 38%);
-    transition: height 0.45s ease;
-}
-
-.player-extra {
-    position: absolute;
-    right: 10px;
-    bottom: 18px;
-    display: flex;
-    gap: 6px;
-    opacity: 0;
-    transition: opacity 0.45s ease;
-}
-
-.player-extra b {
-    padding: 2px 10px;
-    border-radius: 999px;
-    background-color: #1F1F1F;
-    color: #FFFFFF;
-    font-size: 0.8125rem;
-    font-weight: 600;
-}
-
-.screen .line-title {
-    width: 78%;
-    height: 14px;
-    margin-top: 14px;
-    border-radius: 7px;
-}
-
-.screen .line-short {
-    width: 40%;
-}
-
-.comment {
-    position: relative;
-    padding: 1px 0 10px 40px;
-}
-
-.comment::before {
-    content: '';
-    position: absolute;
-    top: 5px;
-    left: 0;
-    width: 28px;
-    height: 28px;
-    background-color: #8776B2;
-    clip-path: polygon(43.9% 0, 89.5% 9%, 100% 45.4%, 59.3% 55.9%, 59.3% 100%, 5.6% 66.8%, 0 23.2%);
-}
-
-/* What each switch changes. Plain CSS, so the demo also works without JavaScript. */
-.tube:has(#switch-shorts:checked) .screen-home {
-    grid-template-columns: 0 minmax(0, 1fr);
-    column-gap: 0;
-}
-
-.tube:has(#switch-shorts:checked) .screen-home .folds,
-.tube:has(#switch-comments:checked) .screen-watch .folds {
-    grid-template-rows: 0fr;
-}
-
-.tube:has(#switch-shorts:checked) :is(.screen-nav, .video-time),
-.tube:has(#switch-frames:checked) .loud {
-    opacity: 0;
-}
-
-.tube:has(#switch-vidplayz:checked) .screen-watch {
-    grid-template-columns: minmax(0, 1fr) 0%;
-    column-gap: 0;
-}
-
-.tube:has(#switch-vidplayz:checked) .player {
-    border-radius: 10px;
-}
-
-.tube:has(#switch-vidplayz:checked) .player-bar {
-    height: 8px;
-}
-
-.tube:has(#switch-vidplayz:checked) .player-extra {
-    opacity: 1;
+html[data-theme="dark"] .mt-demo {
+    --mt-page: #1E2124;
+    --mt-ink: #F2F2F4;
+    --mt-bone: #555D64;
+    --mt-edge: #8C949B;
 }
 
 /* Tiger Bot */
@@ -1380,6 +1030,8 @@ html[data-theme="dark"] .screen {
     --muted: #E5EAFF;
     --link: #FFFFFF;
     --border: #BEABE0;
+    --quiet: #BEABE0;
+    --quiet-over: #1F1F1F;
     --above: #E5EAFF;
     margin-bottom: 72px;
     background:
@@ -1408,12 +1060,13 @@ html[data-theme="dark"] .tigerbot {
     margin-top: 18px;
 }
 
-.tigerbot .text-link {
-    margin-top: 12px;
+.tigerbot .button {
+    margin-top: 22px;
 }
 
 /* Tiger Bot demo: a chat, dark in both modes */
 .chat {
+    --ring: #FFFFFF;
     min-width: 0;
     background-color: #23272B;
     color: #F2F2F4;
@@ -1622,18 +1275,19 @@ html[data-theme="dark"] .tigerbot {
 
 .chat button {
     min-height: 44px;
-    padding: 8px 14px;
-    border: 1px solid #9D9D9D;
+    padding: 7px 14px;
+    border: 2px solid #9D9D9D;
     border-radius: 999px;
     background-color: transparent;
     color: #F2F2F4;
     font: inherit;
     cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.chat button:hover {
-    background-color: #40474E;
+.chat button:hover:not(:disabled) {
+    border-color: #F2F2F4;
+    background-color: #F2F2F4;
+    color: #1F1F1F;
 }
 
 .chat button.is-current {
@@ -1644,11 +1298,7 @@ html[data-theme="dark"] .tigerbot {
 
 .chat button:disabled {
     cursor: default;
-}
-
-.chat button:focus-visible {
-    outline: 3px solid #FFFFFF;
-    outline-offset: 3px;
+    scale: none;
 }
 
 .chat .chat-moves button {
@@ -1660,7 +1310,9 @@ html[data-theme="dark"] .tigerbot {
 }
 
 .chat .chat-moves button:hover {
+    border-color: transparent;
     background-color: #463BAE;
+    color: #FFFFFF;
 }
 
 .chat .chat-moves .is-exit {
@@ -1673,10 +1325,11 @@ html[data-theme="dark"] .tigerbot {
 
 /* A move the bot has blocked for one turn */
 .chat .chat-moves [aria-disabled="true"] {
-    border: 1px dashed #C9CFD8;
+    border: 2px dashed #C9CFD8;
     background-color: transparent;
     color: #C9CFD8;
     cursor: not-allowed;
+    scale: none;
 }
 
 /* Founder's side projects */
@@ -1943,6 +1596,7 @@ html[data-theme="dark"] .tigerbot {
 
 /* Closing band: the opening's purple, with the whole logo */
 .band {
+    --ring: #FFFFFF;
     padding: 72px 0;
     background-color: #5D17EB;
     color: #FFFFFF;
@@ -1975,22 +1629,6 @@ html[data-theme="dark"] .tigerbot {
 .band p {
     margin: 0 0 24px;
     font-size: 1.125rem;
-}
-
-.band .button,
-html[data-theme="dark"] .band .button {
-    border-color: #E5EAFF;
-    background-color: #E5EAFF;
-    color: #1F1F1F;
-}
-
-.band .button:hover,
-html[data-theme="dark"] .band .button:hover {
-    background-color: #FFFFFF;
-}
-
-.band .button:focus-visible {
-    outline-color: #FFFFFF;
 }
 
 .band .band-address {
@@ -2237,14 +1875,6 @@ html[data-theme="dark"] .band .button:hover {
         padding-right: 0;
     }
 
-    .tube-pages {
-        column-gap: 20px;
-    }
-
-    .screen {
-        padding: 12px;
-    }
-
     .tigerbot > .container {
         grid-template-columns: minmax(0, 1fr);
     }
@@ -2296,21 +1926,6 @@ html[data-theme="dark"] .band .button:hover {
 
     .tigerbot {
         margin-bottom: 48px;
-    }
-
-    .tube-pages {
-        grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: none;
-        row-gap: 40px;
-    }
-
-    .tube-pages > div {
-        grid-row: auto;
-        grid-template-rows: none;
-    }
-
-    .screen {
-        height: 420px;
     }
 
     .chat .demo-bar,
